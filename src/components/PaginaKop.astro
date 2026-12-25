@@ -1,0 +1,12 @@
+---
+interface Props { subkop?: string; kop: string; intro?: string }
+const { subkop, kop, intro } = Astro.props;
+---
+<section class="section">
+  <div class="container stack">
+    {subkop && <p class="eyebrow">{subkop}</p>}
+    <h1>{kop}</h1>
+    {intro && <p class="tekst">{intro}</p>}
+    <slot />
+  </div>
+</section>

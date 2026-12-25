@@ -1,4 +1,27 @@
-# Billie Branding – Astro starter
+# Website Billie Branding
+
+Nieuwe website van billiebranding.be in Astro, op basis van `billie-astro-starter`. **Proefversie:** `proef: true` in `src/site.config.ts` zet elke pagina op noindex. Het design is voorlopig.
+
+## Inhoud en koppelingen
+
+| Type | Map | Koppelt naar |
+|---|---|---|
+| Projecten | `src/content/projecten` | diensten |
+| Reviews | `src/content/reviews` | projecten, diensten |
+| Veelgestelde vragen | `src/content/faq` | diensten, pagina's |
+| Gemeentes | `src/content/gemeentes` | elke dienst met `regio`-teksten (`/webdesign/in/essen/`) |
+| Diensten | `src/content/diensten` | (wordt door de rest gekoppeld) |
+
+- Een koppeling staat op één plek; `src/lib/inhoud.ts` volgt ze langs beide kanten.
+- Verwijst iets naar een verwijderd item, dan wordt die koppeling overgeslagen (waarschuwing in de build).
+- Foto's: `src/assets/projecten`, met de bestandsnaam in `foto` of `galerij`.
+- Zelf bewerken: Pages CMS (`.pages.yml`).
+- Overzet uit WordPress: `scripts/import-wordpress.mjs`.
+- URL's van de huidige site blijven exact gelijk.
+
+Hieronder: de algemene uitleg van de starter.
+
+## Billie Branding – Astro starter
 
 Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-en-klare site**: zoals bij de Bricks blueprint zitten hier alleen header, footer, enkele standaardsecties en de techniek in. De homepage en de andere pagina's bouwen we per klant zelf.
 

@@ -1,0 +1,15 @@
+---
+// Het formulier volgt zodra de mailbox en Turnstile ingesteld zijn (ContactForm.astro staat klaar).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Faq from '../components/sections/Faq.astro';
+import { vragenVanPagina } from '../lib/inhoud';
+import { site } from '../site.config';
+const vragen = await vragenVanPagina('contact');
+---
+<BaseLayout title="Contact">
+  <PaginaKop kop="Contact">
+    <p><a class="btn btn--primary" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+  </PaginaKop>
+  {vragen.length > 0 && <Faq items={vragen} variant="alt" />}
+</BaseLayout>

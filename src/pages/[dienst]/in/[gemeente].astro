@@ -1,0 +1,33 @@
+---
+// /webdesign/in/essen/ enz.: elke dienst met regioteksten x elke gemeente
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import TekstBlok from '../../../components/sections/TekstBlok.astro';
+import Projecten from '../../../components/sections/Projecten.astro';
+import Reviews from '../../../components/sections/Reviews.astro';
+import { alleDiensten, alleGemeentes, metPlaats, projectenVanDienst, reviewsVanDienst, type Dienst } from '../../../lib/inhoud';
+
+export async function getStaticPaths() {
+  const gemeentes = await alleGemeentes();
+  return (await alleDiensten()).filter((d) => d.data.regio).flatMap((dienst) =>
+    gemeentes.map((gemeente) => ({ params: { dienst: dienst.id, gemeente: gemeente.id }, props: { dienst, gemeente } })),
+  );
+}
+interface Props { dienst: Dienst; gemeente: CollectionEntry<'gemeentes'> }
+const { dienst, gemeente } = Astro.props;
+const regio = dienst.data.regio!;
+const vul = (t: string) => metPlaats(t, gemeente.data.naam);
+const titel = `${dienst.data.titel} in ${gemeente.data.naam}`;
+---
+<BaseLayout title={titel} seoTitle={regio.seo.titel && vul(regio.seo.titel)} description={vul(regio.seo.omschrijving ?? regio.intro)}>
+  <PaginaKop kop={titel} intro={vul(regio.intro)}>
+    <p><a class="btn btn--primary" href="/contact/">Neem snel contact op!</a></p>
+  </PaginaKop>
+  {regio.blokken.map((b, i) => (
+    <TekstBlok subkop={b.subkop && vul(b.subkop)} kop={vul(b.kop)} tekst={vul(b.tekst)} punten={b.punten.map(vul)} alt={i % 2 === 0} />
+  ))}
+  <Projecten titel="Onze succesvolle projecten" projecten={await projectenVanDienst(dienst.id)} />
+  <Reviews reviews={await reviewsVanDienst(dienst.id)} />
+  <TekstBlok><p><a href={`/diensten/${dienst.id}/`}>Meer over {dienst.data.titel}</a></p></TekstBlok>
+</BaseLayout>

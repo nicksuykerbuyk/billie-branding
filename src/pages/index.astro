@@ -1,20 +1,23 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+// Voorlopige homepage: toont dat de koppelingen werken. Opbouw en design volgen.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import Projecten from '../components/sections/Projecten.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import { alleDiensten, alleProjecten, alleReviews } from '../lib/inhoud';
+import { site } from '../site.config';
+const diensten = await alleDiensten();
 ---
-
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout>
+  <PaginaKop kop={site.name} intro={site.description} />
+  <section class="section section--alt">
+    <div class="container stack">
+      <h2>Diensten</h2>
+      <div class="raster">
+        {diensten.map((d) => <article class="stack"><h3><a href={`/diensten/${d.id}/`}>{d.data.titel}</a></h3><p>{d.data.kort}</p></article>)}
+      </div>
     </div>
   </section>
-
-  <ContactBlock />
+  <Projecten titel="Recente projecten" projecten={await alleProjecten()} max={3} />
+  <Reviews reviews={await alleReviews()} />
 </BaseLayout>

@@ -3,6 +3,8 @@ import { site } from '../site.config';
 
 interface Props {
   title?: string;
+  /** Volledige paginatitel, zonder automatisch "| Billie Branding" erachter */
+  seoTitle?: string;
   description?: string;
   image?: string;
   noindex?: boolean;
@@ -10,9 +12,10 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description = site.description, image = site.ogImage, noindex = false, schema } = Astro.props;
+const { title, seoTitle, description = site.description, image = site.ogImage, noindex: noindexProp = false, schema } = Astro.props;
 
-const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const noindex = site.proef || noindexProp;
+const fullTitle = seoTitle ? seoTitle : title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
 

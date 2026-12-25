@@ -1,5 +1,5 @@
 {
-  "name": "billie-astro-starter",
+  "name": "billie-branding",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -23,6 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.63.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
   }
 }

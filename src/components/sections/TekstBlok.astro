@@ -1,0 +1,14 @@
+---
+import { alineas } from '../../lib/inhoud';
+interface Props { subkop?: string; kop?: string; tekst?: string; punten?: string[]; alt?: boolean }
+const { subkop, kop, tekst, punten = [], alt } = Astro.props;
+---
+<section class:list={['section', alt && 'section--alt']}>
+  <div class="container stack">
+    {subkop && <p class="eyebrow">{subkop}</p>}
+    {kop && <h2>{kop}</h2>}
+    {tekst && <div class="prose tekst" set:html={alineas(tekst)} />}
+    {punten.length > 0 && <ul class="tekst">{punten.map((p) => <li>{p}</li>)}</ul>}
+    <slot />
+  </div>
+</section>

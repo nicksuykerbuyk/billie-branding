@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import TekstBlok from '../../components/sections/TekstBlok.astro';
+import Projecten from '../../components/sections/Projecten.astro';
+import Reviews from '../../components/sections/Reviews.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { alleDiensten, alleGemeentes, projectenVanDienst, reviewsVanDienst, vragenVanDienst, type Dienst } from '../../lib/inhoud';
+
+export async function getStaticPaths() {
+  return (await alleDiensten()).map((dienst) => ({ params: { dienst: dienst.id }, props: { dienst } }));
+}
+interface Props { dienst: Dienst }
+const { dienst } = Astro.props;
+const { data } = dienst;
+const vragen = await vragenVanDienst(dienst.id);
+const gemeentes = data.regio ? await alleGemeentes() : [];
+---
+<BaseLayout title={data.titel} seoTitle={data.seo.titel} description={data.seo.omschrijving ?? data.kort}>
+  <PaginaKop subkop={data.titel} kop={data.kop} intro={data.intro}>
+    <p><a class="btn btn--primary" href="/contact/">Neem contact op</a></p>
+  </PaginaKop>
+  <TekstBlok {...data.kenmerken} alt>
+    {data.doelgroepen.length > 0 && (
+      <div class="raster">{data.doelgroepen.map((b) => <article class="stack"><h3>{b.kop}</h3><p>{b.tekst}</p></article>)}</div>
+    )}
+  </TekstBlok>
+  <TekstBlok {...data.aanpak}>
+    {data.aanpak.stappen.length > 0 && (
+      <div class="raster">{data.aanpak.stappen.map((b) => <article class="stack"><h3>{b.kop}</h3><p>{b.tekst}</p></article>)}</div>
+    )}
+  </TekstBlok>
+  <Projecten titel={`Projecten met ${data.titel}`} projecten={await projectenVanDienst(dienst.id)} />
+  <Reviews reviews={await reviewsVanDienst(dienst.id)} />
+  {vragen.length > 0 && <Faq items={vragen} />}
+  {gemeentes.length > 0 && (
+    <TekstBlok kop={`${data.titel} in jouw buurt`} alt>
+      <ul>{gemeentes.map((g) => <li><a href={`/${dienst.id}/in/${g.id}/`}>{data.titel} in {g.data.naam}</a></li>)}</ul>
+    </TekstBlok>
+  )}
+</BaseLayout>

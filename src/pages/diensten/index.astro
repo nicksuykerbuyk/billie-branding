@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { alleDiensten } from '../../lib/inhoud';
+const diensten = await alleDiensten();
+---
+<BaseLayout title="Diensten">
+  <PaginaKop kop="Diensten">
+    <div class="raster">
+      {diensten.map((d) => <article class="stack"><h2><a href={`/diensten/${d.id}/`}>{d.data.titel}</a></h2><p>{d.data.kort}</p></article>)}
+    </div>
+  </PaginaKop>
+</BaseLayout>

@@ -80,3 +80,7 @@ a:hover { color: var(--color-accent); }
 }
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--color-bg); padding: 0.5rem 1rem; }
 .skip-link:focus { top: 1rem; }
+
+/* Raster voor kaarten en leesbreedte voor tekst */
+.raster { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.tekst { max-width: var(--container-narrow); }

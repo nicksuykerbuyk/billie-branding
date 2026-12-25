@@ -1,0 +1,20 @@
+---
+import { alineas, projectenVanReview, type Review } from '../lib/inhoud';
+interface Props { review: Review; toonProject?: boolean }
+const { review, toonProject = true } = Astro.props;
+const { naam, bedrijf, score, tekst } = review.data;
+const projecten = toonProject ? await projectenVanReview(review) : [];
+---
+<figure class="review">
+  <p class="review__score" aria-label={`${score} op 5`}>{'★'.repeat(Math.round(score))}</p>
+  <blockquote class="prose" set:html={alineas(tekst)} />
+  <figcaption>
+    <strong>{naam}</strong>{bedrijf && <span>, {bedrijf}</span>}
+    {projecten.map((p) => <a href={`/projecten/${p.id}/`}>Bekijk project {p.data.titel}</a>)}
+  </figcaption>
+</figure>
+<style>
+  .review { padding: var(--space-m); border: 1px solid var(--color-border); border-radius: var(--radius-m); background: var(--color-bg); display: grid; gap: var(--space-s); align-content: start; }
+  .review__score { color: var(--color-accent); }
+  .review a { display: block; font-size: var(--text-s); }
+</style>

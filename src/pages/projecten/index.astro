@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import ProjectKaart from '../../components/ProjectKaart.astro';
+import { alleProjecten } from '../../lib/inhoud';
+const projecten = await alleProjecten();
+---
+<BaseLayout title="Projecten">
+  <PaginaKop kop="Projecten">
+    <h2 class="sr-only">Alle projecten</h2>
+    <div class="raster">{projecten.map((p) => <ProjectKaart project={p} />)}</div>
+  </PaginaKop>
+</BaseLayout>

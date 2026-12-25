@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { alleDiensten, alleGemeentes } from '../../lib/inhoud';
+const diensten = (await alleDiensten()).filter((d) => d.data.regio);
+const gemeentes = await alleGemeentes();
+---
+<BaseLayout title="Locaties">
+  <PaginaKop kop="Locaties">
+    {diensten.map((d) => (
+      <div class="stack">
+        <h2>{d.data.titel}</h2>
+        <ul>{gemeentes.map((g) => <li><a href={`/${d.id}/in/${g.id}/`}>{d.data.titel} in {g.data.naam}</a></li>)}</ul>
+      </div>
+    ))}
+  </PaginaKop>
+</BaseLayout>

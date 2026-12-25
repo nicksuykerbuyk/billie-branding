@@ -1,0 +1,15 @@
+---
+import ProjectKaart from '../ProjectKaart.astro';
+import type { Project } from '../../lib/inhoud';
+interface Props { titel?: string; projecten: Project[]; max?: number }
+const { titel = 'Projecten', projecten, max = 6 } = Astro.props;
+---
+{projecten.length > 0 && (
+  <section class="section">
+    <div class="container stack">
+      <h2>{titel}</h2>
+      <div class="raster">{projecten.slice(0, max).map((p) => <ProjectKaart project={p} />)}</div>
+      <p><a href="/projecten/">Alle projecten</a></p>
+    </div>
+  </section>
+)}

@@ -4,18 +4,20 @@
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://example.be',
+  url: 'https://billiebranding.be',
+  /** true = proefversie: elke pagina op noindex. Op false zetten bij de livegang. */
+  proef: true,
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
-  name: 'Bedrijfsnaam',
+  previewUrl: 'https://billie-branding.nick-c6f.workers.dev',
+  name: 'Billie Branding',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Korte omschrijving van het bedrijf (± 150 tekens).',
+  description: 'Billie Branding biedt op maat gemaakte websites die bedrijven helpen groeien met professioneel ontwerp en ondersteuning.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
   contact: {
-    email: 'info@example.be',
+    email: 'info@billiebranding.be',
     phone: '',
     /** Laat leeg wat niet van toepassing is */
     address: {
@@ -30,22 +32,24 @@ export const site = {
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Diensten', href: '/diensten/' },
+    { label: 'Projecten', href: '/projecten/' },
+    { label: 'Contact', href: '/contact/' },
   ],
 
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Contacteer ons', href: '/#contact' } as { label: string; href: string } | null,
+  headerCta: { label: 'Offerte aanvragen', href: '/contact/' } as { label: string; href: string } | null,
 
   socials: {
-    facebook: '',
-    instagram: '',
-    linkedin: '',
+    facebook: 'https://www.facebook.com/profile.php?id=61554742809871',
+    instagram: 'https://www.instagram.com/billiebranding/',
+    linkedin: 'https://be.linkedin.com/company/billiebranding',
   },
 
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@example.be',
+    to: 'info@billiebranding.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.

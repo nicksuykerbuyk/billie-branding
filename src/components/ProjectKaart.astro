@@ -1,0 +1,23 @@
+---
+import { Picture } from 'astro:assets';
+import { foto, type Project } from '../lib/inhoud';
+interface Props { project: Project }
+const { project } = Astro.props;
+const beeld = foto(project.data.foto);
+---
+<article class="kaart">
+  <a href={`/projecten/${project.id}/`}>
+    {beeld
+      ? <Picture src={beeld} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 380px" formats={['avif', 'webp']} />
+      : <span class="kaart__leeg" aria-hidden="true">Foto volgt</span>}
+    <h3>{project.data.titel}</h3>
+  </a>
+  {project.data.tags.length > 0 && <p class="kaart__tags">{project.data.tags.join(' · ')}</p>}
+</article>
+<style>
+  .kaart a { display: grid; gap: var(--space-s); text-decoration: none; }
+  .kaart img, .kaart__leeg { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-m); }
+  .kaart__leeg { display: grid; place-items: center; background: var(--color-bg-alt); color: var(--color-text-muted); border: 1px dashed var(--color-border); }
+  .kaart h3 { color: var(--color-text); }
+  .kaart__tags { font-size: var(--text-s); color: var(--color-text-muted); }
+</style>

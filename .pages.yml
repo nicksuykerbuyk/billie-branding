@@ -1,0 +1,113 @@
+# Pages CMS: inhoud van billiebranding.be zelf aanpassen.
+# Opslaan = commit op main = na enkele minuten online.
+# Koppelingen leg je op één plek; de site toont ze vanzelf langs beide kanten.
+media:
+  input: src/assets/projecten
+  output: src/assets/projecten
+  categories: [image]
+
+settings:
+  content:
+    merge: true # velden die hier niet staan, blijven in het bestand bewaard
+
+content:
+  - name: reviews
+    label: Reviews
+    type: collection
+    path: src/content/reviews
+    filename: '{primary}.md'
+    view: { fields: [naam, bedrijf, datum], primary: naam, sort: [datum, naam], default: { sort: datum, order: desc } }
+    fields:
+      - { name: naam, label: Naam klant, type: string, required: true }
+      - { name: bedrijf, label: Bedrijf, type: string }
+      - { name: score, label: Score (1 tot 5), type: number, default: 5, required: true, options: { min: 1, max: 5 } }
+      - { name: datum, label: Datum, type: date, required: true }
+      - { name: tekst, label: Review, type: text, required: true }
+      - name: projecten
+        label: Hoort bij project
+        description: De review komt bij dit project en bij de diensten van dit project.
+        type: reference
+        options: { collection: projecten, multiple: true, value: '{basename}', label: '{primary}', search: titel }
+      - name: diensten
+        label: Extra diensten
+        description: Alleen nodig als er geen project bij hoort.
+        type: reference
+        options: { collection: diensten, multiple: true, value: '{basename}', label: '{primary}', search: titel }
+
+  - name: projecten
+    label: Projecten
+    type: collection
+    path: src/content/projecten
+    filename: '{primary}.md'
+    view: { fields: [titel, datum], primary: titel, sort: [datum, titel], default: { sort: datum, order: desc } }
+    fields:
+      - { name: titel, label: Titel, type: string, required: true }
+      - { name: kort, label: Korte omschrijving, type: text, required: true }
+      - { name: datum, label: Voltooid op, type: date, required: true }
+      - name: diensten
+        label: Diensten in dit project
+        type: reference
+        options: { collection: diensten, multiple: true, value: '{basename}', label: '{primary}', search: titel }
+      - { name: tags, label: Tags, type: string, list: true }
+      - name: info
+        label: Extra info (klant, locatie, ...)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{label}: {waarde}' } }
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: waarde, label: Waarde, type: string, required: true }
+      - { name: website, label: Adres van de website, description: Met https:// ervoor, type: string }
+      - { name: foto, label: Hoofdfoto, type: image }
+      - { name: galerij, label: Galerij, type: image, options: { multiple: true } }
+      - name: onderdelen
+        label: Tekstblokken
+        description: Bijvoorbeeld Projectoverzicht, Uitdaging, Oplossing, Resultaat.
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{titel}' } }
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: tekst, label: Tekst, type: text, required: true }
+      - name: seo
+        label: SEO
+        type: object
+        fields:
+          - { name: titel, label: Titel in Google, type: string }
+          - { name: omschrijving, label: Omschrijving in Google, type: text }
+
+  - name: faq
+    label: Veelgestelde vragen
+    type: collection
+    path: src/content/faq
+    filename: '{primary}.md'
+    view: { fields: [vraag, volgorde], primary: vraag, sort: [volgorde, vraag] }
+    fields:
+      - { name: vraag, label: Vraag, type: string, required: true }
+      - { name: antwoord, label: Antwoord, type: text, required: true }
+      - { name: volgorde, label: Volgorde, type: number, default: 99 }
+      - name: diensten
+        label: Tonen bij diensten
+        type: reference
+        options: { collection: diensten, multiple: true, value: '{basename}', label: '{primary}', search: titel }
+      - { name: paginas, label: Tonen op pagina's, type: select, options: { multiple: true, values: [home, contact] } }
+
+  - name: gemeentes
+    label: Gemeentes (regiopagina's)
+    type: collection
+    path: src/content/gemeentes
+    filename: '{primary}.md'
+    view: { fields: [naam], primary: naam }
+    fields:
+      - { name: naam, label: Gemeente, description: Een nieuwe gemeente krijgt vanzelf een pagina per dienst met regioteksten., type: string, required: true }
+
+  - name: diensten
+    label: Diensten
+    type: collection
+    path: src/content/diensten
+    filename: '{primary}.md'
+    view: { fields: [titel, volgorde], primary: titel, sort: [volgorde, titel] }
+    fields:
+      - { name: titel, label: Naam, type: string, required: true }
+      - { name: volgorde, label: Volgorde, type: number }
+      - { name: kop, label: Titel bovenaan de pagina, type: string, required: true }
+      - { name: kort, label: Korte omschrijving, type: text, required: true }
+      - { name: intro, label: Intro, type: text, required: true }

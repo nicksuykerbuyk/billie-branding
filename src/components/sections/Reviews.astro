@@ -1,0 +1,14 @@
+---
+import ReviewKaart from '../ReviewKaart.astro';
+import type { Review } from '../../lib/inhoud';
+interface Props { titel?: string; reviews: Review[]; max?: number; toonProject?: boolean }
+const { titel = 'Onze tevreden klanten', reviews, max = 3, toonProject } = Astro.props;
+---
+{reviews.length > 0 && (
+  <section class="section section--alt">
+    <div class="container stack">
+      <h2>{titel}</h2>
+      <div class="raster">{reviews.slice(0, max).map((r) => <ReviewKaart review={r} toonProject={toonProject} />)}</div>
+    </div>
+  </section>
+)}

@@ -9,14 +9,14 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #3f6aa6;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #3f6aa6;
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
+  --color-text: #333333;
   --color-text-muted: #5c5c5c;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
+  --color-bg-alt: #f3f6fb;
   --color-border: #e2ded6;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
