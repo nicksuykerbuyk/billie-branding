@@ -1,6 +1,6 @@
 # Website Billie Branding
 
-Nieuwe website van billiebranding.be in Astro, op basis van `billie-astro-starter`. **Proefversie:** `proef: true` in `src/site.config.ts` zet elke pagina op noindex. Het design is voorlopig.
+Nieuwe website van billiebranding.be in Astro, op basis van `billie-astro-starter`. **Proefversie:** `live: false` in `src/site.config.ts` zet elke pagina op noindex. Het design is voorlopig.
 
 ## Inhoud en koppelingen
 

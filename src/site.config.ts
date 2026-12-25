@@ -5,8 +5,8 @@
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://billiebranding.be',
-  /** true = proefversie: elke pagina op noindex. Op false zetten bij de livegang. */
-  proef: true,
+  /** false = proefversie: elke pagina op noindex en de klikronde test previewUrl. Op true zetten bij de livegang. */
+  live: false,
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://billie-branding.nick-c6f.workers.dev',
   name: 'Billie Branding',

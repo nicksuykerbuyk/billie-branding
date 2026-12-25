@@ -14,7 +14,7 @@ interface Props {
 
 const { title, seoTitle, description = site.description, image = site.ogImage, noindex: noindexProp = false, schema } = Astro.props;
 
-const noindex = site.proef || noindexProp;
+const noindex = !site.live || noindexProp;
 const fullTitle = seoTitle ? seoTitle : title ? `${title} | ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
