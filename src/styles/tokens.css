@@ -13,18 +13,23 @@
   --color-primary-contrast: #ffffff;
   --color-accent: #3f6aa6;
   --color-accent-contrast: #ffffff;
-  --color-text: #333333;
+  --color-text: #17243a;
   --color-text-muted: #5c5c5c;
   --color-bg: #ffffff;
   --color-bg-alt: #f3f6fb;
   --color-border: #e2ded6;
+  --color-ink: #17243a;
+  --color-ink-hover: #2c4166;
+  --color-brand: #6c93cc;
+  --color-brand-soft: #eaf1fa;
+  --color-line: #c8d6ea;
+  --color-sun: #f4c84a;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
+  --font-heading: var(--font-brand-heading);
   --font-weight-heading: 700;
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
@@ -57,5 +62,5 @@
   --container-width: 1200px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 84px;
 }

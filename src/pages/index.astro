@@ -1,23 +1,237 @@
 ---
-// Voorlopige homepage: toont dat de koppelingen werken. Opbouw en design volgen.
+import { Picture, Font } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PaginaKop from '../components/PaginaKop.astro';
-import Projecten from '../components/sections/Projecten.astro';
-import Reviews from '../components/sections/Reviews.astro';
-import { alleDiensten, alleProjecten, alleReviews } from '../lib/inhoud';
 import { site } from '../site.config';
-const diensten = await alleDiensten();
+import { stijlen, stijlVariabelen } from '../lib/winkel';
+import koffie from '../assets/home/koffie.jpg';
+import suyWagen from '../assets/home/electro-suy-bestelwagen.jpg';
+import goestingSticker from '../assets/home/goesting-sticker.jpg';
+import helon from '../assets/home/helon-visitekaartje.jpg';
+import suySite from '../assets/home/electro-suy-website.jpg';
+import toiletwereld from '../assets/home/toiletwereld-vrachtwagen.jpg';
+import goestingVerpakking from '../assets/home/goesting-verpakking.jpg';
+
+const heroStijl = stijlVariabelen(stijlen[0], 'Jouw zaak');
+const noden = ['een website', 'een logo of huisstijl', 'drukwerk', 'meer klanten', 'goede raad'];
 ---
+
 <BaseLayout>
-  <PaginaKop kop={site.name} intro={site.description} />
-  <section class="section section--alt">
-    <div class="container stack">
-      <h2>Diensten</h2>
-      <div class="raster">
-        {diensten.map((d) => <article class="stack"><h3><a href={`/diensten/${d.id}/`}>{d.data.titel}</a></h3><p>{d.data.kort}</p></article>)}
-      </div>
-    </div>
-  </section>
-  <Projecten titel="Recente projecten" projecten={await alleProjecten()} max={3} />
-  <Reviews reviews={await alleReviews()} />
+<Fragment slot="head">
+<Font cssVariable="--font-stijl-warm" />
+<Font cssVariable="--font-stijl-speels" />
+</Fragment>
+<div class="home">
+
+<!-- Hero -->
+<section style="background: var(--color-brand); overflow: hidden">
+<div class="w hero" data-hero style={heroStijl}>
+<div style="padding: clamp(44px, 5vw, 76px) 0 clamp(20px, 5vw, 76px)">
+<h1 style="font-size: clamp(40px, 5.1vw, 74px); line-height: 1; font-weight: 800; letter-spacing: -.03em">Geef je zaak een gezicht.</h1>
+<p style="margin: 22px 0 34px; max-width: 500px; font-size: 20px; line-height: 1.5; font-weight: 500">Wij maken websites en huisstijlen voor zelfstandigen en kleine bedrijven. Persoonlijk, en in gewone mensentaal.</p>
+<div style="background: var(--color-bg); border-radius: 18px; padding: 22px; max-width: 500px; box-sizing: border-box">
+<label for="naam" style="display: block; font-weight: 700; margin-bottom: 8px">Probeer maar: hoe heet je zaak?</label>
+<input id="naam" type="text" maxlength="20" placeholder="Typ hier je naam" data-naam-veld autocomplete="off" style="width: 100%; box-sizing: border-box; min-height: 58px; padding: 0 18px; border: 2px solid var(--color-brand); border-radius: 10px; background: var(--color-bg); color: var(--color-ink); font: 500 20px var(--font-body)">
+<div role="group" aria-label="Kies een stijl" style="display: flex; gap: 8px; margin-top: 12px">
+{stijlen.map((s, i) => (
+<button type="button" class="stijl" data-stijl={s.id} aria-pressed={i === 0 ? 'true' : 'false'} style={`--s-bg: ${s.main}; --s-ink: ${s.on}; font-family: ${s.font}`}>{s.label}</button>
+))}
+</div>
+</div>
+</div>
+<svg role="img" aria-label="Een winkel, bestelwagen en website met de naam van je zaak erop" viewBox="0 0 760 640" style="display: block; width: 100%; height: auto">
+<circle cx="686" cy="96" r="50" fill="#f4c84a"></circle>
+<g fill="#8fb0dd"><rect x="0" y="330" width="120" height="310"></rect><path d="M0 330L60 270L120 330z"></path><rect x="540" y="250" width="220" height="390"></rect><rect x="566" y="222" width="34" height="40"></rect></g>
+<g fill="#6c93cc"><rect x="572" y="286" width="42" height="60"></rect><rect x="640" y="286" width="42" height="60"></rect><rect x="706" y="286" width="42" height="60"></rect></g>
+<rect class="v" x="110" y="74" width="430" height="566" fill="var(--k-wall)"></rect>
+<rect class="v" x="98" y="56" width="454" height="26" rx="4" fill="var(--k-main)"></rect>
+<g><rect x="150" y="116" width="84" height="108" rx="3" fill="#cfe0f4"></rect><rect x="283" y="116" width="84" height="108" rx="3" fill="#cfe0f4"></rect><rect x="416" y="116" width="84" height="108" rx="3" fill="#cfe0f4"></rect><path d="M192 116v108M150 162h84M325 116v108M283 162h84M458 116v108M416 162h84" stroke="#ffffff" stroke-width="6"></path><path d="M150 116h30c0 40-12 70-30 84zM367 116h-30c0 40 12 70 30 84z" fill="#ffffff" opacity=".75"></path></g>
+<g class="v" fill="var(--k-main)"><rect x="142" y="224" width="100" height="10" rx="2"></rect><rect x="275" y="224" width="100" height="10" rx="2"></rect><rect x="408" y="224" width="100" height="10" rx="2"></rect></g>
+<rect class="v" x="110" y="258" width="430" height="86" fill="var(--k-main)"></rect>
+<text x="325" y="302" text-anchor="middle" dominant-baseline="central" fill="var(--k-on)" style="font: var(--k-weight) var(--k-f1) var(--k-font)" data-naam>Jouw zaak</text>
+<path d="M128 398h228v196H128z" fill="#dcebfa"></path>
+<path d="M128 398h110L160 594h-32z" fill="#ffffff" opacity=".5"></path>
+<g><rect x="128" y="546" width="228" height="8" fill="#17243a"></rect><path class="v" d="M262 546v-34h34v34zM304 546v-58h28v58z" fill="var(--k-acc)"></path><path class="v" d="M212 546c-14 0-20-8-20-22h40c0 14-6 22-20 22z" fill="var(--k-main)"></path><path d="M212 524c-4-24-18-34-30-36 2 20 14 34 30 36zM212 524c2-30 14-42 28-46 0 24-10 40-28 46z" fill="#3b7a57"></path><path d="M290 398v40" stroke="#17243a" stroke-width="4"></path><path d="M266 456a24 20 0 0 1 48 0z" fill="#17243a"></path></g>
+<path d="M128 398h228v196H128z" fill="none" stroke="#17243a" stroke-width="10"></path>
+<rect class="v" x="110" y="600" width="260" height="40" fill="var(--k-main)"></rect>
+<rect class="v" x="386" y="392" width="124" height="248" fill="var(--k-main)"></rect><rect x="404" y="412" width="88" height="150" fill="#dcebfa"></rect><circle cx="488" cy="584" r="6" fill="#ffffff"></circle>
+<g><path d="M448 412v24" stroke="#17243a" stroke-width="3"></path><rect x="418" y="436" width="60" height="32" rx="4" fill="#ffffff"></rect><text x="448" y="453" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700" fill="#17243a" style="font-family: var(--font-body)">Open</text></g>
+<g><path class="v" d="M110 344h430v38a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0a26.9 22 0 0 1-53.75 0z" fill="#ffffff"></path><path class="v" d="M110 344h53.75v38a26.9 22 0 0 1-53.75 0zM217.5 344h53.75v38a26.9 22 0 0 1-53.75 0zM325 344h53.75v38a26.9 22 0 0 1-53.75 0zM432.5 344h53.75v38a26.9 22 0 0 1-53.75 0z" fill="var(--k-acc)"></path></g>
+<g><path d="M540 176h54" stroke="#17243a" stroke-width="6"></path><circle class="v" cx="600" cy="214" r="36" fill="var(--k-acc)" stroke="#17243a" stroke-width="5"></circle><text x="600" y="216" text-anchor="middle" dominant-baseline="central" style="font: var(--k-weight) 38px var(--k-font)" data-initiaal fill="var(--k-accink)">J</text></g>
+<g>
+<path class="v" d="M474 470a14 14 0 0 1 14-14h176c20 0 32 8 42 26l22 44c16 4 24 12 24 30v52H474z" fill="var(--k-van)"></path>
+<path d="M642 474h22c14 0 22 5 28 17l18 37h-68z" fill="#dcebfa"></path>
+<path d="M630 470v138" stroke="#17243a" stroke-width="2" opacity=".35"></path><rect x="640" y="546" width="20" height="6" rx="3" fill="#17243a"></rect>
+<rect class="v" x="474" y="582" width="278" height="26" fill="var(--k-vanb)"></rect><rect x="742" y="552" width="10" height="18" rx="3" fill="#f4c84a"></rect>
+<text x="552" y="524" text-anchor="middle" dominant-baseline="central" fill="var(--k-vant)" style="font: var(--k-weight) var(--k-f2) var(--k-font)" data-naam>Jouw zaak</text>
+<g fill="#17243a"><circle cx="532" cy="608" r="32"></circle><circle cx="694" cy="608" r="32"></circle></g><g fill="#ffffff"><circle cx="532" cy="608" r="13"></circle><circle cx="694" cy="608" r="13"></circle></g>
+</g>
+<g>
+<rect x="6" y="330" width="166" height="310" rx="22" fill="#17243a"></rect><rect x="15" y="339" width="148" height="292" rx="14" fill="#ffffff"></rect>
+<circle class="v" cx="34" cy="362" r="10" fill="var(--k-acc)"></circle><path d="M136 357h14M136 363h14M136 369h14" stroke="#17243a" stroke-width="2.5"></path>
+<rect class="v" x="15" y="384" width="148" height="112" fill="var(--k-main)"></rect>
+<text x="89" y="426" text-anchor="middle" dominant-baseline="central" fill="var(--k-on)" style="font: var(--k-weight) var(--k-f3) var(--k-font)" data-naam>Jouw zaak</text>
+<rect class="v" x="51" y="454" width="76" height="24" rx="6" fill="var(--k-acc)"></rect><text x="89" y="467" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="var(--k-accink)" style="font-family: var(--font-body)">Welkom</text>
+<g fill="#dcebfa"><rect x="27" y="510" width="58" height="52" rx="5"></rect><rect x="93" y="510" width="58" height="52" rx="5"></rect></g><g fill="#c8d2e0"><rect x="27" y="574" width="124" height="7" rx="3"></rect><rect x="27" y="588" width="96" height="7" rx="3"></rect><rect x="27" y="602" width="110" height="7" rx="3"></rect></g>
+</g>
+</svg>
+</div>
+</section>
+
+<!-- Koffie -->
+<section class="w koffie" style="padding-top: clamp(72px, 9vw, 140px); padding-bottom: clamp(72px, 9vw, 140px)">
+<div>
+<h2>Eerst koffie, dan pas computers.</h2>
+<p style="margin: 26px 0 0; font-size: 20px">Je vertelt ons wat je doet, voor wie, en wat er nu niet lukt. Wij luisteren, stellen vragen en zeggen eerlijk wat je nodig hebt. En wat niet.</p>
+<p style="margin: 18px 0 32px; font-size: 20px">Daarna gaat Sofie aan de slag met je huisstijl en bouwt Nick je website. Zo weet je altijd wie je aan de lijn hebt.</p>
+<a href="https://billiebranding.be/over-ons/" style="font-weight: 700">Maak kennis met Nick en Sofie</a>
+</div>
+<Picture src={koffie} formats={['avif', 'webp']} widths={[480, 800, 1175]} sizes="(max-width: 960px) 100vw, 700px" alt="Nick in gesprek met een kop koffie in de hand" />
+</section>
+
+<!-- Wat we doen -->
+<section style="background: var(--color-brand-soft)">
+<div class="w" style="padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px)">
+<h2 style="max-width: 800px; margin-bottom: clamp(36px, 5vw, 68px)">Waar kunnen we je mee vooruithelpen?</h2>
+<div class="doen">
+<div style="padding: 32px 0 44px; border-top: 3px solid var(--color-ink)"><h3 style="font-size: clamp(25px, 2.4vw, 33px); line-height: 1.15; font-weight: 700">Een website die voor je werkt</h3><p style="margin: 14px 0 18px; max-width: 480px">Duidelijk, snel en even goed op een gsm. Het adres, de hosting en je mail regelen wij erbij, zodat jij daar niet naar hoeft om te kijken.</p><a href="/diensten/webdesign/" style="font-weight: 700">Meer over websites</a></div>
+<div style="padding: 32px 0 44px; border-top: 3px solid var(--color-ink)"><h3 style="font-size: clamp(25px, 2.4vw, 33px); line-height: 1.15; font-weight: 700">Een logo en stijl die bij je passen</h3><p style="margin: 14px 0 18px; max-width: 480px">Een eigen logo, kleuren en letters. Zo herkennen mensen je meteen, op je gevel, op je factuur en op Instagram.</p><a href="/diensten/grafisch-design/" style="font-weight: 700">Meer over huisstijlen</a></div>
+<div style="padding: 32px 0 44px; border-top: 3px solid var(--color-ink)"><h3 style="font-size: clamp(25px, 2.4vw, 33px); line-height: 1.15; font-weight: 700">Drukwerk dat klopt</h3><p style="margin: 14px 0 18px; max-width: 480px">Visitekaartjes, spandoeken, vlaggen of T‑shirts. Wij ontwerpen het en laten het drukken bij drukkerijen waar we mee samenwerken.</p><a href="/contact/" style="font-weight: 700">Vraag het ons</a></div>
+<div style="padding: 32px 0 44px; border-top: 3px solid var(--color-ink)"><h3 style="font-size: clamp(25px, 2.4vw, 33px); line-height: 1.15; font-weight: 700">Gevonden worden door klanten</h3><p style="margin: 14px 0 18px; max-width: 480px">Met goede teksten en foto's, een betere plek in Google en advertenties die alleen de juiste mensen zien.</p><a href="/diensten/seo/" style="font-weight: 700">Meer over gevonden worden</a></div>
+</div>
+</div>
+</section>
+
+<!-- Werk -->
+<section style="padding: clamp(72px, 9vw, 140px) 0 clamp(60px, 8vw, 120px)">
+<div class="w" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 44px">
+<h2 style="max-width: 760px">Misschien ben je ons al eens gepasseerd.</h2>
+<a href="/projecten/" style="font-weight: 700">Bekijk al ons werk</a>
+</div>
+<div class="strip" tabindex="0" role="region" aria-label="Voorbeelden van ons werk">
+<figure><Picture src={suyWagen} formats={['avif', 'webp']} alt="Rode bestelwagen met het logo van Electro Suy" /><figcaption style="padding-top: 12px"><strong>Electro Suy</strong><br>Bestelwagen</figcaption></figure>
+<figure><Picture src={goestingSticker} formats={['avif', 'webp']} alt="Oranje sticker van traiteur Goesting op inpakpapier met kokjes" /><figcaption style="padding-top: 12px"><strong>Goesting</strong><br>Logo en huisstijl</figcaption></figure>
+<figure><Picture src={helon} formats={['avif', 'webp']} alt="Donkerblauw visitekaartje van Helon" /><figcaption style="padding-top: 12px"><strong>Helon</strong><br>Visitekaartjes</figcaption></figure>
+<figure><Picture src={suySite} formats={['avif', 'webp']} alt="Website van Electro Suy op een laptop" /><figcaption style="padding-top: 12px"><strong>Electro Suy</strong><br>Website</figcaption></figure>
+<figure><Picture src={toiletwereld} formats={['avif', 'webp']} alt="Groene vrachtwagen met het logo van Toiletwereld" /><figcaption style="padding-top: 12px"><strong>Toiletwereld</strong><br>Vrachtwagen</figcaption></figure>
+<figure><Picture src={goestingVerpakking} formats={['avif', 'webp']} alt="Verpakkingen voor spaghetti en zalm van Goesting" /><figcaption style="padding-top: 12px"><strong>Goesting</strong><br>Verpakking</figcaption></figure>
+</div>
+</section>
+
+<!-- Stappen -->
+<section style="background: var(--color-sun)">
+<div class="w" style="padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px)">
+<h2 style="margin-bottom: clamp(40px, 5vw, 72px)">Zo loopt het, van hallo tot online.</h2>
+<ol class="stap" style="list-style: none; margin: 0; padding: 0">
+<li><div aria-hidden="true" style="font: 800 72px/1 var(--font-heading)">1</div><h3 style="margin: 14px 0 8px; font-size: 25px; line-height: 1.2">We praten</h3><p style="margin: 0">Een gratis gesprek over je zaak en je plannen. Je zit nergens aan vast.</p></li>
+<li><div aria-hidden="true" style="font: 800 72px/1 var(--font-heading)">2</div><h3 style="margin: 14px 0 8px; font-size: 25px; line-height: 1.2">Je krijgt een voorstel</h3><p style="margin: 0">Met wat we gaan doen en wat het kost. Pas als jij ja zegt, beginnen we.</p></li>
+<li><div aria-hidden="true" style="font: 800 72px/1 var(--font-heading)">3</div><h3 style="margin: 14px 0 8px; font-size: 25px; line-height: 1.2">Wij ontwerpen</h3><p style="margin: 0">Je kijkt mee en zegt wat je ervan vindt. We passen aan tot het goed zit.</p></li>
+<li><div aria-hidden="true" style="font: 800 72px/1 var(--font-heading)">4</div><h3 style="margin: 14px 0 8px; font-size: 25px; line-height: 1.2">Je gaat online</h3><p style="margin: 0">Wij zetten alles klaar en leggen uit hoe het werkt. Daarna blijven we bereikbaar.</p></li>
+</ol>
+</div>
+</section>
+
+<!-- Klant -->
+<section class="w" style="padding-top: clamp(80px, 11vw, 170px); padding-bottom: clamp(80px, 11vw, 170px)">
+<figure style="margin: 0; max-width: 1120px">
+<blockquote style="margin: 0; font: 500 clamp(28px, 4vw, 56px)/1.16 var(--font-heading); letter-spacing: -.02em; text-wrap: pretty">“Vroeger had ik een enorme hekel aan alles wat met de digitale wereld te maken had, maar Nick en Sofie hebben me hier helemaal wegwijs in gemaakt.”</blockquote>
+<figcaption style="margin-top: 32px; font-size: 20px"><strong>Leentje</strong> van <a href="https://mienwol.be/">Mien Wol</a></figcaption>
+</figure>
+</section>
+
+<!-- Vragen -->
+<section style="background: var(--color-brand-soft)">
+<div class="w vr" style="padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px)">
+<h2>Vragen die je gerust mag stellen</h2>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<div><h3 style="font-size: 25px; line-height: 1.25">Wat gaat dat kosten?</h3><p style="margin: 10px 0 0">Dat hangt af van wat je nodig hebt. Na ons eerste gesprek krijg je een vrijblijvende prijs op papier, op maat van jouw zaak en je budget.</p></div>
+<div><h3 style="font-size: 25px; line-height: 1.25">Hoe lang duurt het?</h3><p style="margin: 10px 0 0">Voor een gewone website rekenen we op zo'n twee tot vier weken. Is het wat groter, dan spreken we samen een haalbare datum af.</p></div>
+<div><h3 style="font-size: 25px; line-height: 1.25">Ik ken niets van computers. Is dat erg?</h3><p style="margin: 10px 0 0">Helemaal niet. Jij kent je zaak, wij doen de rest. Alles wat technisch is, nemen we van je over.</p></div>
+<div><h3 style="font-size: 25px; line-height: 1.25">Kan ik later zelf iets aanpassen?</h3><p style="margin: 10px 0 0">Ja. Een tekst, een foto of je openingsuren verander je zelf. Wij tonen je hoe dat gaat.</p></div>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background: var(--color-brand)">
+<div class="w" style="padding-top: clamp(72px, 9vw, 130px); padding-bottom: clamp(72px, 9vw, 130px)">
+<h2 style="font-size: clamp(40px, 5.6vw, 82px); font-weight: 800; margin-bottom: 40px">Zeg eens hallo.</h2>
+<form class="zin" data-hallo={site.contact.email} style="background: var(--color-bg); border-radius: 18px; padding: clamp(24px, 4vw, 60px)">
+<div style="font: 500 clamp(22px, 2.7vw, 38px)/1.75 var(--font-heading); letter-spacing: -.01em">Dag Nick en Sofie, mijn zaak heet <input aria-label="Naam van je zaak" type="text" maxlength="20" placeholder="naam van je zaak" data-naam-veld style="width: 11em"> en ik ben op zoek naar</div>
+<div role="group" aria-label="Waar ben je naar op zoek?" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px">
+{noden.map((n, i) => <button type="button" class="nood" data-nood={n} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+</div>
+<div style="font: 500 clamp(22px, 2.7vw, 38px)/1.75 var(--font-heading); letter-spacing: -.01em">Jullie bereiken mij op <input aria-label="E-mailadres of telefoonnummer" type="text" placeholder="mail of telefoon" name="bereik" autocomplete="email" required style="width: 12em">.</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 34px"><button class="k" type="submit" style="min-height: 62px; padding: 0 36px; font-size: 19px">Verstuur mijn bericht</button><span>Liever mailen? <a href={`mailto:${site.contact.email}`} style="font-weight: 700">{site.contact.email}</a></span></div>
+</form>
+</div>
+</section>
+
+</div>
 </BaseLayout>
+
+<script>
+  import { stijlen, stijlVariabelen } from '../lib/winkel';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const velden = document.querySelectorAll<HTMLInputElement>('[data-naam-veld]');
+  const knoppen = document.querySelectorAll<HTMLButtonElement>('[data-stijl]');
+  const noden = document.querySelectorAll<HTMLButtonElement>('[data-nood]');
+  let getypt = velden[0].value;
+  let stijl = stijlen[0];
+
+  function teken() {
+    const naam = getypt.trim() || 'Jouw zaak';
+    hero.style.cssText = stijlVariabelen(stijl, naam);
+    hero.querySelectorAll('[data-naam]').forEach((t) => (t.textContent = naam));
+    hero.querySelector('[data-initiaal]')!.textContent = [...naam][0].toUpperCase();
+    velden.forEach((v) => { if (v.value !== getypt) v.value = getypt; });
+    knoppen.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.stijl === stijl.id)));
+  }
+  velden.forEach((v) => v.addEventListener('input', () => { getypt = v.value; teken(); }));
+  knoppen.forEach((k) => k.addEventListener('click', () => { stijl = stijlen.find((s) => s.id === k.dataset.stijl)!; teken(); }));
+  noden.forEach((n) => n.addEventListener('click', () => n.setAttribute('aria-pressed', String(n.getAttribute('aria-pressed') !== 'true'))));
+  teken();
+
+  // Voorlopig: opent het mailprogramma met een ingevulde mail. Echte verzending volgt met de mailbox en Turnstile.
+  const form = document.querySelector<HTMLFormElement>('[data-hallo]')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const gekozen = [...noden].filter((n) => n.getAttribute('aria-pressed') === 'true').map((n) => n.dataset.nood);
+    const bereik = String(new FormData(form).get('bereik') ?? '');
+    const tekst = [
+      'Dag Nick en Sofie,',
+      getypt.trim() && `Mijn zaak heet ${getypt.trim()}.`,
+      gekozen.length > 0 && `Ik ben op zoek naar ${gekozen.join(', ')}.`,
+      `Jullie bereiken mij op ${bereik}.`,
+    ].filter(Boolean).join('\n\n');
+    location.href = `mailto:${form.dataset.hallo}?subject=${encodeURIComponent('Hallo via de website')}&body=${encodeURIComponent(tekst)}`;
+  });
+</script>
+
+<style is:global>
+.home{color:var(--color-ink);font-size:18px;line-height:1.6;overflow-x:clip;
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+h1,h2,h3{font-family:var(--font-heading);margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.02em}
+.w{max-width:1320px;margin:0 auto;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
+.k{display:inline-flex;align-items:center;justify-content:center;min-height:56px;box-sizing:border-box;padding:0 28px;border:0;border-radius:12px;background:var(--color-ink);color:var(--color-bg);font:700 17px var(--font-body);text-decoration:none;cursor:pointer}
+.k:hover{background:var(--color-ink-hover);color:var(--color-bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px;align-items:end}
+.koffie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(36px,6vw,96px);align-items:center}
+.doen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,8vw,130px)}
+.stap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(36px,6vw,96px)}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2 + 56px));padding:0 max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2 + 56px)) 20px;scrollbar-color:var(--color-brand) var(--color-brand-soft)}
+.strip figure{margin:0;flex:none;scroll-snap-align:start}.strip img{display:block;height:clamp(300px,36vw,500px);width:auto;max-width:none;border-radius:6px}
+.zin input{border:0;border-bottom:3px solid var(--color-brand);border-radius:0;background:transparent;font:inherit;color:var(--color-primary);padding:0 4px;min-width:0;max-width:100%}
+@media (prefers-reduced-motion:no-preference){.v{transition:fill .35s}}
+@media (max-width:960px){.hero,.koffie,.doen,.vr{grid-template-columns:minmax(0,1fr)}.stap{grid-template-columns:minmax(0,1fr);gap:28px}.koffie picture{order:-1}}
+a{color:var(--color-ink);text-underline-offset:5px;text-decoration-thickness:2px}a:hover{color:var(--color-primary)}
+.koffie img{width:100%;height:auto;border-radius:6px}
+.stijl{flex:1;min-height:50px;padding:0 6px;border-radius:10px;border:2px solid var(--color-line);background:var(--color-bg);color:var(--color-ink);font-size:17px;font-weight:700;cursor:pointer}
+.stijl[aria-pressed="true"]{border-color:var(--s-bg);background:var(--s-bg);color:var(--s-ink)}
+.nood{min-height:50px;padding:0 20px;border-radius:10px;border:2px solid var(--color-brand);background:var(--color-bg);color:var(--color-ink);font-size:18px;font-weight:500;cursor:pointer}
+.nood[aria-pressed="true"]{background:var(--color-sun)}
+}
+</style>

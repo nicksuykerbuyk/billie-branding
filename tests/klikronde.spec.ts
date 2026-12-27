@@ -130,6 +130,8 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
             !!n.closest('form, dialog, [data-gallery-item], [data-embed], .cookie-banner') ||
             (isButton && (n as HTMLButtonElement).type === 'submit') ||
             (isButton && n.closest('header') !== null && n.hasAttribute('aria-controls') && n.getAttribute('aria-controls') === 'site-nav') ||
+            // Keuzeknop die al aanstaat: nog eens klikken hoort niets te doen
+            n.getAttribute('aria-pressed') === 'true' ||
             n.classList.contains('skip-link') || /naar de inhoud/i.test(n.textContent ?? ''),
         };
       });
@@ -163,6 +165,7 @@ test('elke knop en ankerlink doet zichtbaar iets', async ({ page, request }) => 
               url: location.href,
               expanded: Array.from(document.querySelectorAll('[aria-expanded="true"]')).length,
               dialogs: Array.from(document.querySelectorAll('dialog[open]')).length,
+              gekozen: Array.from(document.querySelectorAll('[aria-pressed]')).map((n) => n.getAttribute('aria-pressed')).join(),
             }));
           if (info.controls && (await el.getAttribute('aria-expanded')) === 'false') {
             // Een uitklapknop: wat hij openklapt, moet eerst dicht zijn

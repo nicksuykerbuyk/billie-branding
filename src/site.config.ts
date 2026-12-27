@@ -31,14 +31,15 @@ export const site = {
 
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
-    { label: 'Home', href: '/' },
-    { label: 'Diensten', href: '/diensten/' },
-    { label: 'Projecten', href: '/projecten/' },
-    { label: 'Contact', href: '/contact/' },
+    { label: 'Wat we doen', href: '/diensten/' },
+    { label: 'Ons werk', href: '/projecten/' },
+    // Nog geen pagina op de nieuwe site: voorlopig naar de huidige website
+    { label: 'Wie we zijn', href: 'https://billiebranding.be/over-ons/' },
+    { label: 'Klantportaal', href: 'https://bb-portaal.be' },
   ],
 
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Offerte aanvragen', href: '/contact/' } as { label: string; href: string } | null,
+  headerCta: { label: 'Zeg eens hallo', href: '/#contact' } as { label: string; href: string } | null,
 
   socials: {
     facebook: 'https://www.facebook.com/profile.php?id=61554742809871',

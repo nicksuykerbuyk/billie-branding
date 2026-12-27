@@ -36,20 +36,33 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'DM Sans',
       cssVariable: '--font-brand-body',
-      fallbacks: ['system-ui', 'sans-serif'],
-      options: {
-        variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
-        ],
-      },
+      fallbacks: ['sans-serif'],
+      options: { variants: [{ weight: '100 1000', style: 'normal', src: ['./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2'] }] },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Bricolage Grotesque',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['sans-serif'],
+      options: { variants: [{ weight: '200 800', style: 'normal', src: ['./node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'] }] },
+    },
+    // Alleen voor de getekende winkel op de homepage
+    {
+      provider: fontProviders.local(),
+      name: 'Young Serif',
+      cssVariable: '--font-stijl-warm',
+      fallbacks: ['serif'],
+      options: { variants: [{ weight: '400', style: 'normal', src: ['./node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2'] }] },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Titan One',
+      cssVariable: '--font-stijl-speels',
+      fallbacks: ['sans-serif'],
+      options: { variants: [{ weight: '400', style: 'normal', src: ['./node_modules/@fontsource/titan-one/files/titan-one-latin-400-normal.woff2'] }] },
     },
   ],
 });
